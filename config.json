@@ -1,0 +1,21 @@
+{
+  "fontFamily": "휴먼명조",
+  "alwaysOnTop": false,
+  "levels": [
+    {
+      "leadingSpaces": 1,
+      "marker": "□",
+      "pointSize": 15
+    },
+    {
+      "leadingSpaces": 2,
+      "marker": "◦",
+      "pointSize": 14
+    },
+    {
+      "leadingSpaces": 3,
+      "marker": "-",
+      "pointSize": 13
+    }
+  ]
+}
