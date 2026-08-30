@@ -12,8 +12,19 @@ internal sealed class MainForm : Form
 {
     private static readonly Size CommandButtonSize = new(104, 40);
     private const int WmMouseActivate = 0x0021;
+    private const int WmHotKey = 0x0312;
     private const int MaNoActivate = 3;
     private const int WsExNoActivate = 0x08000000;
+    private const int HotKeyId = 0x4755;
+    private const uint ModControl = 0x0002;
+    private const uint ModShift = 0x0004;
+    private const uint Vk2 = 0x0032;
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, uint vk);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool UnregisterHotKey(IntPtr hWnd, int id);
 
     private readonly Label _statusLabel = new()
     {
@@ -329,6 +340,15 @@ internal sealed class MainForm : Form
     /// </summary>
     protected override void WndProc(ref Message message)
     {
+        if (message.Msg == WmHotKey && message.WParam == (IntPtr)HotKeyId)
+        {
+            if (_convertButton.Enabled)
+            {
+                ConvertSelection();
+            }
+            return;
+        }
+
         if (message.Msg == WmMouseActivate)
         {
             message.Result = (IntPtr)MaNoActivate;
@@ -336,6 +356,30 @@ internal sealed class MainForm : Form
         }
 
         base.WndProc(ref message);
+    }
+
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        if (!RegisterHotKey(Handle, HotKeyId, ModControl | ModShift, Vk2))
+        {
+            _logger.Write("hotkey_registration_failed", "Ctrl+Shift+2;error=" + Marshal.GetLastWin32Error());
+            SetStatus("Ctrl+Shift+2 단축키를 등록하지 못했습니다.");
+        }
+        else
+        {
+            _logger.Write("hotkey_registered", "Ctrl+Shift+2");
+        }
+    }
+
+    protected override void OnHandleDestroyed(EventArgs e)
+    {
+        if (IsHandleCreated)
+        {
+            UnregisterHotKey(Handle, HotKeyId);
+        }
+
+        base.OnHandleDestroyed(e);
     }
 
     private static bool IsFontInstalled(string fontFamily)
