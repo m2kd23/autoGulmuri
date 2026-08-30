@@ -16,10 +16,15 @@ foreach ($targetRuntime in $runtimes) {
     New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null
 
     dotnet publish $projectFile --configuration Release --runtime $targetRuntime --self-contained true `
-        -p:PublishSingleFile=false -p:PublishTrimmed=false --output $outputDirectory
+        -p:PublishSingleFile=false -p:PublishTrimmed=false --no-restore --output $outputDirectory
     if ($LASTEXITCODE -ne 0) {
         throw "게시 실패: $targetRuntime"
     }
+
+    # 배포 폴더에는 실행에 필요한 파일만 남깁니다. 디버그 심볼은 개발 산출물입니다.
+    Get-ChildItem -LiteralPath $outputDirectory -Filter '*.pdb' -File -ErrorAction SilentlyContinue |
+        Remove-Item -Force
+    Remove-Item -LiteralPath (Join-Path $outputDirectory 'build.ps1') -Force -ErrorAction SilentlyContinue
 
     foreach ($file in $readmeFiles) {
         Copy-Item -LiteralPath (Join-Path $projectRoot $file) -Destination (Join-Path $outputDirectory $file) -Force
