@@ -1,4 +1,5 @@
 using System.Drawing.Text;
+using System.Runtime.InteropServices;
 using PublicHwpFormatter.Core.Automation;
 using PublicHwpFormatter.Core.Configuration;
 using PublicHwpFormatter.Core.Formatting;
@@ -54,6 +55,7 @@ internal sealed class MainForm : Form
         MigratePackagedSettingsIfNeeded(Path.Combine(applicationDirectory, "config.json"));
         _settings = LoadSettingsOrDefaults();
         TopMost = _settings.AlwaysOnTop;
+        CreateDesktopShortcutIfMissing();
 
         var instruction = new Label
         {
@@ -250,6 +252,60 @@ internal sealed class MainForm : Form
     }
 
     private void SetStatus(string text) => _statusLabel.Text = text;
+
+    private void CreateDesktopShortcutIfMissing()
+    {
+        var desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+        if (string.IsNullOrWhiteSpace(desktopPath))
+        {
+            return;
+        }
+
+        var shortcutPath = Path.Combine(desktopPath, Text + ".lnk");
+        if (File.Exists(shortcutPath))
+        {
+            return;
+        }
+
+        object? shellObject = null;
+        object? shortcutObject = null;
+        try
+        {
+            var shellType = Type.GetTypeFromProgID("WScript.Shell");
+            if (shellType is null)
+            {
+                return;
+            }
+
+            shellObject = Activator.CreateInstance(shellType);
+            dynamic shell = shellObject ?? throw new InvalidOperationException("shortcut_shell_unavailable");
+            shortcutObject = shell.CreateShortcut(shortcutPath);
+            dynamic shortcut = shortcutObject;
+            shortcut.TargetPath = Application.ExecutablePath;
+            shortcut.WorkingDirectory = AppContext.BaseDirectory;
+            shortcut.Description = Text;
+            shortcut.IconLocation = Application.ExecutablePath + ",0";
+            shortcut.Save();
+            _logger.Write("desktop_shortcut_created", "shortcut_created");
+        }
+        catch (Exception exception) when (exception is COMException or InvalidOperationException or IOException or UnauthorizedAccessException)
+        {
+            // A restricted desktop or a policy-blocked WScript host must not prevent startup.
+            _logger.Write("desktop_shortcut_failed", exception.GetType().Name);
+        }
+        finally
+        {
+            if (shortcutObject is not null && Marshal.IsComObject(shortcutObject))
+            {
+                Marshal.FinalReleaseComObject(shortcutObject);
+            }
+
+            if (shellObject is not null && Marshal.IsComObject(shellObject))
+            {
+                Marshal.FinalReleaseComObject(shellObject);
+            }
+        }
+    }
 
     // This is a palette-like helper, not an editor. Marking the top-level window as
     // WS_EX_NOACTIVATE prevents Windows from moving keyboard focus away from HWP when the
