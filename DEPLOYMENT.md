@@ -38,13 +38,12 @@ dist/
    USER_MANUAL.md
    DEPLOYMENT.md
    SECURITY.md
-   TEST.md
    ```
 
 4. 한글을 실행하고 문서를 연 상태에서 `PublicHwpFormatter.exe`를 실행합니다.
-5. [TEST.md](TEST.md)의 현장 통합 테스트를 수행합니다.
+5. 기관 표준 한글 PC에서 선택·변환 동작을 확인합니다.
 
-한글 창이 보이는데도 연결되지 않으면 `HwpAutomationDiagnostic.ps1`을 PowerShell에서 실행합니다. `ROT` 항목이 없으면 한글과 EXE의 비트 수 및 권한 수준이 다를 가능성이 큽니다. 한글을 관리자 권한으로 실행했다면 EXE도 같은 권한으로 실행하거나, 두 프로그램을 모두 일반 권한으로 다시 시작합니다.
+한글 창이 보이는데도 연결되지 않으면 한글과 EXE의 비트 수 및 권한 수준을 확인합니다. 한글을 관리자 권한으로 실행했다면 EXE도 같은 권한으로 실행하거나, 두 프로그램을 모두 일반 권한으로 다시 시작합니다.
 
 ## 한글 보안모듈(FilePathCheckDLL)
 

@@ -146,35 +146,6 @@ internal sealed class HwpAutomationSession
         return new SelectionSnapshot(selectionStart, selectionEnd, normalizedParagraphs);
     }
 
-    /// <summary>
-    /// Provides support diagnostics without exposing any document text. This is intentionally
-    /// limited to selection coordinates and whitespace classifications.
-    /// </summary>
-    public string DescribeSelectedParagraphs()
-    {
-        var selection = ReadSelectedParagraphs();
-        var paragraphs = selection.Paragraphs.Select((paragraph, index) =>
-        {
-            var leadingSpaces = CountLeadingNormalSpaces(paragraph.Text);
-            var firstCharacter = paragraph.Text.Length == 0
-                ? "empty"
-                : paragraph.Text[0] == ' '
-                    ? "normal-space"
-                    : paragraph.Text[0] == '\t'
-                        ? "tab"
-                        : "other";
-
-            return $"#{index + 1}:start={paragraph.Start.List}/{paragraph.Start.Para}/{paragraph.Start.Pos};" +
-                $"end={paragraph.End.List}/{paragraph.End.Para}/{paragraph.End.Pos};" +
-                $"paragraphStart={paragraph.IncludesParagraphStart};textLength={paragraph.Text.Length};" +
-                $"first={firstCharacter};leadingNormalSpaces={leadingSpaces}";
-        });
-
-        return $"selectionStart={selection.SelectionStart.List}/{selection.SelectionStart.Para}/{selection.SelectionStart.Pos};" +
-            $"selectionEnd={selection.SelectionEnd.List}/{selection.SelectionEnd.Para}/{selection.SelectionEnd.Pos};" +
-            string.Join("|", paragraphs);
-    }
-
     public ParagraphApplyResult Apply(SelectedParagraph paragraph, ParagraphPlan plan, FormatterSettings settings)
     {
         ArgumentNullException.ThrowIfNull(paragraph);
@@ -426,17 +397,6 @@ internal sealed class HwpAutomationSession
         }
 
         return lines;
-    }
-
-    private static int CountLeadingNormalSpaces(string text)
-    {
-        var count = 0;
-        while (count < text.Length && text[count] == ' ')
-        {
-            count++;
-        }
-
-        return count;
     }
 
     // HWP 2024 reports the first editable character as Pos=1 in ordinary body text;

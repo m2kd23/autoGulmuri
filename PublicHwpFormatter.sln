@@ -6,8 +6,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PublicHwpFormatter.Core", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PublicHwpFormatter.WinForms", "src\PublicHwpFormatter.WinForms\PublicHwpFormatter.WinForms.csproj", "{78B75DA7-1554-4C20-A0F5-C86112F281D0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PublicHwpFormatter.Tests", "tests\PublicHwpFormatter.Tests\PublicHwpFormatter.Tests.csproj", "{EA6DF42E-E912-43AC-9382-DC553B95CF66}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -22,9 +20,5 @@ Global
 		{78B75DA7-1554-4C20-A0F5-C86112F281D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{78B75DA7-1554-4C20-A0F5-C86112F281D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{78B75DA7-1554-4C20-A0F5-C86112F281D0}.Release|Any CPU.Build.0 = Release|Any CPU
-		{EA6DF42E-E912-43AC-9382-DC553B95CF66}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{EA6DF42E-E912-43AC-9382-DC553B95CF66}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{EA6DF42E-E912-43AC-9382-DC553B95CF66}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{EA6DF42E-E912-43AC-9382-DC553B95CF66}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

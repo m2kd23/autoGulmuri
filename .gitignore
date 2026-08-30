@@ -5,5 +5,4 @@
 # IDE and test artifacts
 .vs/
 TestResults/
-**/hwp-smoke-result.txt
 *.log

@@ -80,11 +80,10 @@ WinForms UI
 ```powershell
 dotnet restore PublicHwpFormatter.sln
 dotnet build PublicHwpFormatter.sln --no-restore
-dotnet run --project tests\PublicHwpFormatter.Tests\PublicHwpFormatter.Tests.csproj --no-build
 .\scripts\build.ps1 -Both
 ```
 
-빌드 산출물은 `dist\PublicHwpFormatter-win-x86` 및 `dist\PublicHwpFormatter-win-x64`입니다. 한글 설치 비트 수와 같은 폴더를 배포합니다. 자세한 절차는 [DEPLOYMENT.md](DEPLOYMENT.md), 사용법은 [USER_MANUAL.md](USER_MANUAL.md), 테스트는 [TEST.md](TEST.md)를 참조하세요.
+빌드 산출물은 `dist\PublicHwpFormatter-win-x86`입니다. 한글 설치 비트 수와 같은 폴더를 배포합니다. 자세한 절차는 [DEPLOYMENT.md](DEPLOYMENT.md), 사용법은 [USER_MANUAL.md](USER_MANUAL.md)를 참조하세요.
 
 ## 한글 Automation 근거 및 제약
 

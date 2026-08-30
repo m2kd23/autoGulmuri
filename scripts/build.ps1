@@ -8,7 +8,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $projectFile = Join-Path $projectRoot 'src\PublicHwpFormatter.WinForms\PublicHwpFormatter.WinForms.csproj'
-$readmeFiles = @('README.md', 'USER_MANUAL.md', 'DEPLOYMENT.md', 'SECURITY.md', 'TEST.md')
+$readmeFiles = @('README.md', 'USER_MANUAL.md', 'DEPLOYMENT.md', 'SECURITY.md')
 $runtimes = if ($Both) { @('win-x86', 'win-x64') } else { @($Runtime) }
 
 foreach ($targetRuntime in $runtimes) {
@@ -24,7 +24,6 @@ foreach ($targetRuntime in $runtimes) {
     foreach ($file in $readmeFiles) {
         Copy-Item -LiteralPath (Join-Path $projectRoot $file) -Destination (Join-Path $outputDirectory $file) -Force
     }
-    Copy-Item -LiteralPath (Join-Path $projectRoot 'scripts\diagnose-hwp.ps1') -Destination (Join-Path $outputDirectory 'HwpAutomationDiagnostic.ps1') -Force
 }
 
 Write-Host '빌드 완료. 한글(HWP) 설치 비트 수와 같은 폴더를 배포하세요.'
